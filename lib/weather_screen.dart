@@ -25,12 +25,17 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   Future<Map<String, dynamic>> getCurrentWeather() async {
     try {
-      final apiKey = dotenv.env['openWeatherMapApiKey'];
+      final openWeatherMapApiKey = dotenv.env['openWeatherMapApiKey']?.trim();
+      if (openWeatherMapApiKey == null || openWeatherMapApiKey.isEmpty) {
+        throw Exception(
+          'Missing OpenWeatherMap API key in assets/weather.env.',
+        );
+      }
       String cityName = 'London';
       final res = await http.get(
         Uri.parse(
           //uri=uniform resource identifier
-          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName&APPID=$apiKey',
+          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName&APPID=$openWeatherMapApiKey',
         ),
       );
       final data = jsonDecode(res.body);
