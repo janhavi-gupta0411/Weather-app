@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:weather_app/additional_into_item.dart';
 import 'package:weather_app/hourly_forecaste_item.dart';
 import 'package:http/http.dart' as http;
-import 'package:weather_app/secrets.dart';
 
 class WeatherScreen extends StatefulWidget {
   const WeatherScreen({super.key});
@@ -25,11 +25,12 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   Future<Map<String, dynamic>> getCurrentWeather() async {
     try {
+      final apiKey = dotenv.env['openWeatherMapApiKey'];
       String cityName = 'London';
       final res = await http.get(
         Uri.parse(
           //uri=uniform resource identifier
-          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName&APPID=$openWeatherMapApiKey',
+          'https://api.openweathermap.org/data/2.5/forecast?q=$cityName&APPID=$apiKey',
         ),
       );
       final data = jsonDecode(res.body);
@@ -83,8 +84,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
           final humidity = currentWeatherData['main']['humidity'];
           final windSpeed = currentWeatherData['wind']['speed'];
           final pressure = currentWeatherData['main']['pressure'];
-
-          final hourlyForecastData = data['list'].sublist(0, 5);
 
           return Padding(
             padding: const EdgeInsets.all(16.0),
