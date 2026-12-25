@@ -154,20 +154,48 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   physics: const BouncingScrollPhysics(),
                   child: Row(
                     children: [
-                      for (int i = 0; i < 5; i++)
-                        HourlyForecastItem(
-                          time: data['list'][i + 1]['dt_txt'].substring(11, 16),
-                          icon:
-                              data['list'][i + 1]['weather'][0]['main'] ==
-                                  'Clear'
-                              ? Icons.sunny
-                              : data['list'][i + 1]['weather'][0]['main'] ==
-                                    'Rain'
-                              ? Icons.cloudy_snowing
-                              : Icons.cloud,
-                          temperature: data['list'][i + 1]['main']['temp']
-                              .toString(),
+                      // for (int i = 0; i < 5; i++)
+                      //   HourlyForecastItem(
+                      //     time: data['list'][i + 1]['dt_txt'].substring(11, 16),
+                      //     icon:
+                      //         data['list'][i + 1]['weather'][0]['main'] ==
+                      //             'Clear'
+                      //         ? Icons.sunny
+                      //         : data['list'][i + 1]['weather'][0]['main'] ==
+                      //               'Rain'
+                      //         ? Icons.cloudy_snowing
+                      //         : Icons.cloud,
+                      //     temperature: data['list'][i + 1]['main']['temp']
+                      //         .toString(),
+                      //   ),
+                      SizedBox(
+                        height: 120,
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          itemCount: 5,
+                          itemBuilder: (context, index) {
+                            final forecastData = data['list'][index + 1];
+                            final forecastTime = forecastData['dt_txt']
+                                .substring(11, 16);
+                            final forecastIcon =
+                                forecastData['weather'][0]['main'] == 'Clear'
+                                ? Icons.sunny
+                                : forecastData['weather'][0]['main'] == 'Rain'
+                                ? Icons.cloudy_snowing
+                                : Icons.cloud;
+                            final forecastTemp = forecastData['main']['temp']
+                                .toString();
+
+                            return HourlyForecastItem(
+                              time: forecastTime,
+                              icon: forecastIcon,
+                              temperature: forecastTemp,
+                            );
+                          },
                         ),
+                      ),
                     ],
                   ),
                 ),
